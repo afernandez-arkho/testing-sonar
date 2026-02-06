@@ -283,7 +283,7 @@ def main():
     # Get configuration
     config = get_config(table_name, primary_key, value)
     secrets = get_secret(config['secretName'])
-    logger.info(f"Configuration retrieved successfully")
+    logger.info("Configuration retrieved successfully")
 
     if type_of_execution == 'daily':
         tz = pytz.timezone("America/Santiago")
@@ -293,13 +293,13 @@ def main():
         start_date = config['start_date']
         logger.info(f"full execution, using date: {start_date}")
     else:
-        raise Exception(f"Type of Execution valid options: ['full', 'daily']")
+        raise Exception("Type of Execution valid options: ['full', 'daily']")
 
     # Use /tmp for temporary storage in Glue job
     temp_base_path = "/tmp/sftp_downloads"
     os.makedirs(temp_base_path, exist_ok=True)
 
-    logger.info(f"Starting SFTP Process")
+    logger.info("Starting SFTP Process")
     logger.info(f"Local download path: {temp_base_path}")
 
     try:
@@ -331,7 +331,7 @@ def main():
     finally:
         ssh.close()
 
-    logger.info(f"SFTP Process Completed")
+    logger.info("SFTP Process Completed")
 
 
 if __name__ == "__main__":
